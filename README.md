@@ -15,7 +15,7 @@ I work across the hardware–software boundary: pure-Rust EDA/CAD tooling, FDTD 
 
 #### 1. **pcbforge** — Pure-Rust PCB, RF, CAD & AI Workbench
 17-crate pure-Rust hexagonal workspace (`edition 2024`, `unsafe_code = "forbid"`, ~245 tests) with a custom 3D octilinear A* + PathFinder router hitting **0 DRC errors** on a 102-part 6-layer board (97.2% baseline completion), STM32 `pins.h` sync, and SHA-256 Gerber freshness guardrails.  
-*Core design rule: LLMs emit compact JSON plans only — deterministic Rust & Python handle all geometry, routing, and simulation.*
+
 - **01A. RF Solver & EM Optimization:** `openEMS` FDTD + `nf2ff` HDF5, 2-layer parametric Geometry IR, 3-stage escalation (intent routing → gradient-free nudger → topological edits), sub-10 ms cascade/array superposition (**915 MHz S11 −31.21 dB**, 0 DRC errors).
 - **01B. Local LLM & LoRA Training (SFT + GRPO):** Self-hosted `Qwen3.8-27B` (`Q3_K_S`) in 16 GB VRAM via `llama.cpp` with zero-switch-time hot-swappable adapters — **88% PCB eval (22/25)** and isolated 600-sample RF Sprint 3 corpus lifting baseline reward from **+0.1169 → +0.6579**.
 - **01C. 3D CAD, Enclosures & Radome Co-Design:** Headless `solidcraft-cli` (FreeCAD fallback), COTS STEP library, deterministic bolt/coax/CoG mate solvers, mechanical DRC, pure-Rust parametric `exploded.glb` meshes, PLA/ASA radome detuning co-sim, and ~57-file manufacturing pack export.
